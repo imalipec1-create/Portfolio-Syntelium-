@@ -218,7 +218,8 @@ export function PresentationPage() {
                   <div>
                     <ProjectMediaFrame
                       src={p.screenshots[0]?.src}
-                      alt={pick(p.title)}
+                      alt={pick(p.screenshots[0]?.caption) || pick(p.title)}
+                      contain={p.screenshots[0]?.contain}
                       projectNumber={p.id}
                       projectTitle={pick(p.title)}
                       category={pick(p.categoryLabel)}
@@ -254,7 +255,7 @@ export function PresentationPage() {
           </div>
         );
 
-      // Slide 5: RFID POS System (Mega Fun Factory)
+      // Slide 5: RFID POS System (Genzo Arena)
       case 4:
         return (
           <div className="grid items-center gap-8 lg:grid-cols-12">
@@ -273,7 +274,7 @@ export function PresentationPage() {
               </p>
 
               <div className="grid grid-cols-2 gap-2 pt-2">
-                {pick(posProject.implementedFeatures).map((f) => (
+                {pick(posProject.features).map((f) => (
                   <div key={f} className="flex items-start gap-2 text-xs sm:text-sm text-white">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5CE6FF]" />
                     <span>{f}</span>
@@ -297,7 +298,8 @@ export function PresentationPage() {
             <div className="lg:col-span-6">
               <ProjectMediaFrame
                 src={posProject.screenshots[0]?.src}
-                alt={pick(posProject.title)}
+                contain={posProject.screenshots[0]?.contain}
+                alt={pick(posProject.screenshots[0]?.caption) || pick(posProject.title)}
                 projectNumber={posProject.id}
                 projectTitle={pick(posProject.title)}
                 category={pick(posProject.categoryLabel)}

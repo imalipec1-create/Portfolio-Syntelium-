@@ -1,10 +1,10 @@
 /**
  * Editable Featured Projects Data
- * Exactly six projects are displayed in the portfolio and in presentation mode:
- *   01 Mega Fun Factory and 02 FreshFind — screenshots supplied by Syntelium Technologies.
+ * Featured projects are displayed in the portfolio and in presentation mode:
+ *   01 Genzo Arena and 02 FreshFind — screenshots supplied by Syntelium Technologies.
  *   03–06 — names, descriptions, features, screenshots and live links taken from the official
  *   website (https://synteliumtechnologies.com/projects) and its source code.
- * All screenshots are stored locally in /public/assets/projects/ for offline exhibition mode.
+ * Project media is stored locally in /public/assets/projects/ for offline exhibition mode.
  * Never invent unverified client metrics, technologies or fake screenshots.
  */
 
@@ -21,74 +21,33 @@ export const projectCategories = [
 export const projectsData = [
   {
     id: '01',
-    slug: 'mega-fun-factory',
-    title: { en: 'Mega Fun Factory' },
+    slug: 'genzo-arena',
+    title: { en: 'Genzo Arena' },
     categoryLabel: { en: 'RFID POS Software' },
     filterCategories: ['pos', 'software', 'web-apps'],
-    status: { code: 'under-development', en: 'Under Development' },
-    ongoingNote: {
-      en: 'Ongoing development project. Capabilities below clearly separate implemented modules from planned roadmap features. No unauthorized client operational data is published.',
-    },
+    status: { code: 'private', en: 'Private Project' },
     shortDescription: {
-      en: 'An RFID card-based point-of-sale and entertainment venue management platform designed for cashless gaming zones, real-time wallet control, offline resilience, and duplicate-tap protection.',
+      en: 'An offline-first arcade point-of-sale system for RFID card payments, wallet top-ups, and cashless ride activation.',
     },
     overview: {
-      en: 'Mega Fun Factory is an ongoing RFID-powered POS and arcade management solution engineered to modernize family entertainment centers. It centralizes cashless RFID card issuing, machine-level pricing, wallet balances, and operational oversight into a fast, resilient dashboard.',
-    },
-    businessProblem: {
-      en: 'Entertainment venues relying on manual tokens or fragmented cash registers face queue bottlenecks, inconsistent machine pricing, revenue leakage, and service interruptions during unstable venue internet connections.',
-    },
-    proposedSolution: {
-      en: 'Syntelium Technologies is engineering an integrated RFID POS architecture that links customer RFID wallets directly with gaming machines, protects transactions against duplicate taps, and continues core operations offline with synchronization readiness.',
-    },
-    objectives: {
-      en: [
-        'Eliminate cash and physical token friction using reusable RFID cards',
-        'Ensure uninterrupted floor operations even when venue connectivity drops',
-        'Prevent accidental double-charging on rapid RFID card taps',
-        'Provide structured management visibility across games, wallets, and revenue',
-      ],
-    },
-    implementedFeatures: {
-      en: [
-        'RFID card-based payment system',
-        'Customer wallet management',
-        'Gaming machine integration',
-        'Individual game pricing',
-        'Real-time transaction management',
-        'Admin dashboard',
-        'Offline operation',
-        'Duplicate transaction prevention',
-      ],
-    },
-    plannedFeatures: {
-      en: [
-        'Revenue and sales reporting',
-        'Promotional bonus management',
-        'Loyalty points and reward system',
-      ],
+      en: 'Counter staff can register customers, issue RFID cards, top up wallets, and print receipts. Customers tap their cards at rides, and the system deducts the ride price from the wallet before starting the machine. Core operations run on the venue’s local network, with optional sync when internet access returns.',
     },
     features: {
       en: [
-        'RFID card-based payment system',
-        'Customer wallet management',
-        'Gaming machine integration',
-        'Individual game pricing',
-        'Real-time transaction management',
-        'Admin dashboard',
-        'Revenue and sales reporting',
-        'Promotional bonus management',
-        'Loyalty points and reward system',
-        'Offline operation',
-        'Duplicate transaction prevention',
+        'RFID card payments and ride activation',
+        'Customer registration and wallet top-ups',
+        'Duplicate-charge prevention',
+        'Offline operation with optional online sync',
+        'RFID card subscriptions and expiry reminders',
+        'Counter receipt printing',
       ],
     },
-    techStack: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Tailwind CSS', 'REST APIs'],
-    demoUrl: 'https://posdashboarddemo1.netlify.app',
+    techStack: ['ASP.NET Core MVC', 'SQL Server', 'EF Core', 'SignalR', 'Bootstrap', 'ESP32'],
     screenshots: [
       {
-        src: '/assets/projects/mega-fun-factory.png',
-        caption: { en: 'Mega Fun Factory — Operations Overview Dashboard' },
+        src: '/assets/projects/genzo-arena-dashboard.png',
+        caption: { en: 'Genzo Arena POS dashboard overview' },
+        contain: true,
       },
     ],
   },

@@ -257,7 +257,7 @@ export const translations = {
         marketsTitle: 'Global Business Focus & Target Markets',
         expertiseTitle: 'Core Engineering & Digital Capabilities',
         projectsTitle: 'Featured Portfolio & Demonstrations',
-        posTitle: 'Spotlight: Mega Fun Factory — RFID POS System',
+        posTitle: 'Spotlight: Genzo Arena — RFID POS System',
         aiTitle: 'AI & Intelligent Automation Solutions',
         techTitle: 'Verified Technology Stack',
         processTitle: 'Seven-Stage Development Lifecycle',

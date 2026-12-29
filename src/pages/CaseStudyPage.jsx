@@ -159,6 +159,7 @@ export function CaseStudyPage() {
             >
               <ProjectMediaFrame
                 src={activeShot?.src}
+                contain={activeShot?.contain}
                 alt={pick(activeShot?.caption) || pick(project.title)}
                 projectNumber={project.id}
                 projectTitle={pick(project.title)}
@@ -188,6 +189,7 @@ export function CaseStudyPage() {
                 >
                   <ProjectMediaFrame
                     src={shot.src}
+                    contain={shot.contain}
                     alt={pick(shot.caption)}
                     projectNumber={project.id}
                     projectTitle={`View ${idx + 1}`}

@@ -3,7 +3,7 @@ import { Image as ImageIcon, Monitor } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 /**
- * Displays a real local project screenshot when present in /public/assets/projects/.
+ * Displays local project media from /public/assets/projects/.
  * When the screenshot file has not yet been provided, displays an honest architectural asset slot
  * rather than generating fake mock screenshots.
  */
@@ -16,6 +16,7 @@ export function ProjectMediaFrame({
   aspectClass = 'aspect-[16/10]',
   className = '',
   loading = 'lazy',
+  contain = false,
 }) {
   const [missing, setMissing] = useState(false);
   const { t } = useLanguage();
@@ -30,7 +31,9 @@ export function ProjectMediaFrame({
           alt={alt}
           loading={loading}
           onError={() => setMissing(true)}
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+          className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${
+            contain ? 'object-contain' : 'object-cover object-top'
+          }`}
         />
       ) : (
         <div className="flex h-full w-full flex-col justify-between p-5 sm:p-6 bg-[#030C27]">

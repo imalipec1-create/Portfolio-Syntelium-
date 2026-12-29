@@ -9,8 +9,8 @@ Built with **React 19**, **Vite**, **Tailwind CSS**, **Framer Motion**, **React 
 All local assets are served from `public/assets/` and pre-cached by the offline exhibition Service Worker (`public/sw.js`).
 
 1. **Official Company Logo** — `public/assets/brand/syntelium-logo.png` (the original wordmark from synteliumtechnologies.com) and `public/favicon.png`.
-2. **Project Screenshots (exactly six projects)**
-   - 01 Mega Fun Factory — `public/assets/projects/mega-fun-factory.png`
+2. **Project Media**
+   - 01 Genzo Arena — `public/assets/projects/genzo-arena-dashboard.png`
    - 02 FreshFind — `public/assets/projects/freshfind.webp`
    - 03 Horizon Leisure Group — `public/assets/projects/horizon-leisure-group.jpg`
    - 04 Job Portal System (TalentBridge) — `public/assets/projects/talentbridge-job-portal.jpg`
@@ -25,7 +25,7 @@ All local assets are served from `public/assets/` and pre-cached by the offline 
 Branding matches the official website: solid `#030c27` navy background, `#5ce6ff` cyan and `#4b8eff` blue accents, `#f9fafc` / `#94a3b8` text, **DM Sans** and **JetBrains Mono** (self-hosted in `src/assets/fonts/`). The portfolio is English-only.
 
 - `src/data/company.js` — Company info, target markets, WhatsApp fallback, verified social URLs.
-- `src/data/projects.js` — The six projects: descriptions, statuses, features, demo URLs, screenshots.
+- `src/data/projects.js` — Project descriptions, statuses, features, media, and demo URLs where available.
 - `src/data/technologies.js` — Verified engineering stack (37 technologies; icons in `src/components/TechLogo.jsx`).
 - `src/data/services.js` — Nine core service offerings (including AI Automation).
 - `src/data/process.js` — Seven-stage development lifecycle.
@@ -76,5 +76,5 @@ npm run preview
 1. In Hostinger **hPanel → Domains → Subdomains**, create `portfolio.synteliumtechnologies.com` pointing to its document root (e.g., `public_html/portfolio`).
 2. Ensure SSL (HTTPS) is enabled on `portfolio.synteliumtechnologies.com` (required for Service Worker offline caching and Fullscreen API).
 3. Run `npm run build` locally.
-4. Upload the entire contents of `dist/` into the subdomain's root directory on Hostinger (including `dist/.htaccess`, which handles React Router SPA routes such as `/presentation` and `/projects/mega-fun-factory`).
+4. Upload the entire contents of `dist/` into the subdomain's root directory on Hostinger (including `dist/.htaccess`, which handles React Router SPA routes such as `/presentation` and `/projects/genzo-arena`).
 5. Open `https://portfolio.synteliumtechnologies.com` once while online before the exhibition so the Service Worker (`sw.js`) caches the app shell, bundled fonts (`DM Sans`, `JetBrains Mono`), and local screenshots for uninterrupted offline exhibition presentation.

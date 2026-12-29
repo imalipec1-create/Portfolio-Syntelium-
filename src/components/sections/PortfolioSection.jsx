@@ -81,7 +81,8 @@ export function PortfolioSection() {
                     <Link to={`/projects/${project.slug}`} className="block">
                       <ProjectMediaFrame
                         src={project.screenshots[0]?.src}
-                        alt={pick(project.title)}
+                        alt={pick(project.screenshots[0]?.caption) || pick(project.title)}
+                        contain={project.screenshots[0]?.contain}
                         projectNumber={project.id}
                         projectTitle={pick(project.title)}
                         category={pick(project.categoryLabel)}
@@ -179,7 +180,7 @@ export function PortfolioSection() {
                         )}
                         <span>{t.portfolio.liveDemo}</span>
                       </a>
-                    ) : (
+                    ) : project.demoUrl === '' && (
                       <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#94A3B8]/15 px-3.5 py-2 text-xs text-[#94A3B8]">
                         {t.portfolio.demoUnavailable}
                       </span>

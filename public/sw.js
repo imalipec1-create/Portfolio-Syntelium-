@@ -1,16 +1,16 @@
-const CACHE_NAME = 'syntelium-exhibition-v2';
+const CACHE_NAME = 'syntelium-exhibition-v5';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/favicon.png',
   '/assets/brand/syntelium-logo.png',
-  '/assets/projects/mega-fun-factory.png',
   '/assets/projects/freshfind.webp',
   '/assets/projects/horizon-leisure-group.jpg',
   '/assets/projects/talentbridge-job-portal.jpg',
   '/assets/projects/shopco.jpg',
   '/assets/projects/thrift-fashion-store.jpg',
+  '/assets/projects/genzo-arena-dashboard.png',
 ];
 
 self.addEventListener('install', (event) => {
