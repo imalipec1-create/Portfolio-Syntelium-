@@ -1,0 +1,61 @@
+name: Deploy portfolio to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_EMAILJS_SERVICE_ID: ${{ vars.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ vars.VITE_EMAILJS_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY }}
+          VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
+      - name: Upload production build
+        env:
+          FTP_HOST: ${{ vars.HOSTINGER_FTP_HOST }}
+          FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${FTP_HOST:?Set HOSTINGER_FTP_HOST}"
+          : "${FTP_USER:?Set HOSTINGER_FTP_USER}"
+          : "${FTP_PASSWORD:?Set HOSTINGER_FTP_PASSWORD}"
+          test -s dist/index.html
+          test -s dist/.htaccess
+          upload() {
+            curl --fail --silent --show-error --retry 3 --ssl-reqd \
+              --ftp-create-dirs --user "$FTP_USER:$FTP_PASSWORD" \
+              --upload-file "$1" "ftp://$FTP_HOST/${1#dist/}"
+          }
+          while IFS= read -r -d '' file; do
+            upload "$file"
+          done < <(find dist -type f ! -path dist/index.html ! -path dist/sw.js -print0)
+          upload dist/index.html
+          upload dist/sw.js
+      - name: Verify live pages
+        run: |
+          set -euo pipefail
+          site=https://portfolio.synteliumtechnologies.com
+          for path in / /projects/genzo-arena; do
+            curl --fail --silent --show-error --retry 3 "$site$path" \
+              --output "${RUNNER_TEMP}/portfolio.html"
+            cmp dist/index.html "${RUNNER_TEMP}/portfolio.html"
+          done

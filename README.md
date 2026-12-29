@@ -73,6 +73,19 @@ npm run preview
 
 ## 5. Hostinger Deployment (`portfolio.synteliumtechnologies.com`)
 
+For GitHub deployment, create a Hostinger FTP account rooted at the portfolio
+subdomain's document root. In the owner's GitHub repository, set the Actions
+variable `HOSTINGER_FTP_HOST` to the FTP hostname and add the Actions secrets
+`HOSTINGER_FTP_USER` and `HOSTINGER_FTP_PASSWORD`. Set the `VITE_*` values from
+section 3 as Actions variables to configure the contact form.
+
+The **Deploy portfolio to Hostinger** workflow builds and publishes on pushes to
+`main`. Run it manually from the Actions tab for the first deployment after
+configuration. If Hostinger Git deployment currently publishes the source
+checkout to this same directory, disable that deployment before enabling this workflow.
+
+For manual deployment:
+
 1. In Hostinger **hPanel → Domains → Subdomains**, create `portfolio.synteliumtechnologies.com` pointing to its document root (e.g., `public_html/portfolio`).
 2. Ensure SSL (HTTPS) is enabled on `portfolio.synteliumtechnologies.com` (required for Service Worker offline caching and Fullscreen API).
 3. Run `npm run build` locally.
